@@ -18,16 +18,6 @@ export class ResendEmailProvider implements IEmailProvider {
 
   async send(message: EmailMessage): Promise<EmailSendResult> {
     try {
-      const suppression = await emailDeliveryTracking.checkSuppression(message.to);
-      if (suppression.suppressed) {
-        emailDeliveryTracking.recordSuppressedSendBlocked(message.to, suppression);
-        return {
-          success: false,
-          suppressed: true,
-          error: `Email address is suppressed (${suppression.eventType || 'suppressed'})`,
-        };
-      }
-
       const response = await fetch(this.apiUrl, {
         method: 'POST',
         headers: {

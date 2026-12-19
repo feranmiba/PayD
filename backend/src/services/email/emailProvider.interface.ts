@@ -10,7 +10,6 @@ export interface EmailSendResult {
   success: boolean;
   messageId?: string;
   error?: string;
-  suppressed?: boolean;
 }
 
 export interface IEmailProvider {
